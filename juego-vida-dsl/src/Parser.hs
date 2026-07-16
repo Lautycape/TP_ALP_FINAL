@@ -3,99 +3,166 @@ module Parser where
 import Text.Megaparsec
 import Text.Megaparsec.Char
 import qualified Text.Megaparsec.Char.Lexer as L
-import Control.Monad.Combinators.Expr
 import Data.Void
+
 import AST
 
 type Parser = Parsec Void String
 
-sc :: Parser ()
-sc = L.space space1 (L.skipLineComment "#") empty
+-- =========================================================================
+-- COMBINADORES BÁSICOS Y LEXER
+-- =========================================================================
+
+espacio :: Parser ()
+espacio = L.space space1 (L.skipLineComment "#") (L.skipBlockComment "/*" "*/")
 
 lexema :: Parser a -> Parser a
-lexema = L.lexeme sc
+lexema = L.lexeme espacio
 
 simbolo :: String -> Parser String
-simbolo = L.symbol sc
+simbolo = L.symbol espacio
 
 pEntero :: Parser Int
 pEntero = lexema L.decimal
 
+reservada :: String -> Parser ()
+reservada w = lexema $ try $ do
+  _ <- string w
+  notFollowedBy alphaNumChar
+
 pIdentificador :: Parser String
-pIdentificador = lexema ((:) <$> letterChar <*> many alphaNumChar)
+pIdentificador = lexema $ try $ do
+  nombre <- some (alphaNumChar <|> char '_')
+  if nombre `elem` ["si", "sino", "cuando", "vecinos", "and", "or", "Moore", "VonNeumann", "en"]
+    then fail $ "La palabra reservada '" ++ nombre ++ "' no puede usarse como identificador"
+    else return nombre
 
 pVecindad :: Parser TipoVecindad
-pVecindad = (simbolo "Moore" >> return Moore) <|> (simbolo "VonNeumann" >> return VonNeumann)
+pVecindad = (Moore <$ simbolo "Moore") <|> (VonNeumann <$ simbolo "VonNeumann")
 
-pExpr :: Parser Expr
-pExpr = do
-  _ <- simbolo "("
-  e1 <- pTermino
-  op <- choice [simbolo "==", simbolo ">=", simbolo "<="]
-  e2 <- pTermino
-  _ <- simbolo ")"
-  case op of
-    "==" -> return (Igual e1 e2)
-    ">=" -> return (MayorIgual e1 e2)
-    "<=" -> return (MenorIgual e1 e2)
-    _    -> fail "Operador no soportado"
+-- =========================================================================
+-- EXPRESIONES
+-- =========================================================================
 
-pTermino :: Parser Expr
-pTermino = choice
+pFactor :: Parser Expr
+pFactor = choice
   [ try $ do
-      _ <- simbolo "vecinos"
+      _ <- reservada "vecinos"
       est <- pIdentificador
       return (CantidadVecinos est)
   , Const <$> pEntero
-  , between (simbolo "(") (simbolo ")") pExpr  
+  , between (simbolo "(") (simbolo ")") pExpr
   ]
 
+pComparacion :: Parser Expr
+pComparacion = do
+  izq <- pFactor
+  mismoNivel izq <|> return izq
+  where
+    mismoNivel izq = do
+      op <- choice [ Igual <$ simbolo "=="
+                   , MayorIgual <$ simbolo ">="
+                   , MenorIgual <$ simbolo "<="
+                   ]
+      der <- pFactor
+      return (op izq der)
+
+pAnd :: Parser Expr
+pAnd = do
+  izq <- pComparacion
+  resto izq
+  where
+    resto izq = (do
+      _ <- reservada "and"
+      der <- pComparacion
+      resto (And izq der)) <|> return izq
+
+pExpr :: Parser Expr
+pExpr = do
+  izq <- pAnd
+  resto izq
+  where
+    resto izq = (do
+      _ <- reservada "or"
+      der <- pAnd
+      resto (Or izq der)) <|> return izq
+
+-- =========================================================================
+-- CONDICIONES Y COMPORTAMIENTOS
+-- =========================================================================
+
 pCondicion :: Parser Condicion
-pCondicion = choice
-  [ try $ do                  
-      _ <- simbolo "sino"
+pCondicion = pSi <|> pSino
+  where
+    pSi = do
+      _ <- reservada "si"
+      expr <- pExpr
       _ <- simbolo "->"
-      est <- pIdentificador
-      return (Sino est)
-  , do
-      _ <- simbolo "si"
-      cond <- pExpr
-      _ <- simbolo "->"
-      est <- pIdentificador
+      estSiguiente <- pIdentificador
       resto <- pCondicion
-      return (Si cond est resto)
-  ]
+      return (Si expr estSiguiente resto)
+
+    pSino = do
+      _ <- reservada "sino"
+      _ <- simbolo "->"
+      estDefault <- pIdentificador
+      return (Sino estDefault)
 
 pComportamiento :: Parser Comportamiento
 pComportamiento = do
-  _ <- simbolo "cuando"
+  _ <- reservada "cuando"
   estActual <- pIdentificador
   _ <- simbolo ":"
-  cond <- pCondicion
-  return (Comportamiento estActual cond)
+  conds <- pCondicion
+  return (Comportamiento estActual conds)
 
-pDensidad :: Parser (Estado, Int)
-pDensidad = do
+-- =========================================================================
+-- INICIALIZACIÓN 
+-- =========================================================================
+
+pCoordenada :: Parser Coordenada
+pCoordenada = between (simbolo "(") (simbolo ")") $ do
+  x <- pEntero
+  _ <- simbolo ","
+  y <- pEntero
+  return (x, y)
+
+pCargasManuales :: Parser (Estado, [Coordenada])
+pCargasManuales = do
   est <- pIdentificador
-  porc <- pEntero
-  return (est, porc)
+  _ <- reservada "en"
+  coords <- some pCoordenada
+  return (est, coords)
+
+pInicializacion :: Parser Inicializacion
+pInicializacion = do
+  _ <- simbolo "inicial:"
+  choice
+    [ try (InicialAleatorio <$> sepBy1 pDensidad (simbolo ","))
+    , InicialManual <$> sepBy1 pCargasManuales (simbolo ",")
+    ]
+  where
+    pDensidad = do
+      est <- pIdentificador
+      porc <- pEntero
+      return (est, porc)
+
+-- =========================================================================
+-- CONFIGURACIÓN GENERAL
+-- =========================================================================
 
 pConfigAutomata :: Parser ConfigAutomata
 pConfigAutomata = do
+  espacio
   _ <- simbolo "tablero:"
   f <- pEntero
   _ <- simbolo "x"
   c <- pEntero
-
   _ <- simbolo "vecindad:"
   vec <- pVecindad
-
   _ <- simbolo "estados:"
   ests <- sepBy1 pIdentificador (simbolo ",")
-
-  _ <- simbolo "inicial:"
-  dens <- sepBy1 pDensidad (simbolo ",")
-
+  ini <- pInicializacion
   regs <- many pComportamiento
-
-  return (ConfigAutomata f c vec ests dens regs)
+  eof
+  return (ConfigAutomata f c vec ests ini regs)

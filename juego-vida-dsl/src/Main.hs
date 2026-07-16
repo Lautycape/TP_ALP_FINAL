@@ -12,12 +12,18 @@ import Parser
 import Evaluador
 import Tablero
 
-generarTableroAleatorio :: ConfigAutomata -> IO Tablero
-generarTableroAleatorio config = do
+inicializarTablero :: ConfigAutomata -> IO Tablero
+inicializarTablero config = case inicializacion config of
+  InicialAleatorio dens -> generarTableroAleatorio config dens
+  InicialManual cargas  -> return (generarTableroManual config cargas)
+
+generarTableroAleatorio :: ConfigAutomata -> [(Estado, Int)] -> IO Tablero
+generarTableroAleatorio config densidades = do
   let todasLasCoords = [ (x, y) | x <- [1 .. columnas config], y <- [1 .. filas config] ]
+  let estadoPorDefecto = safeHead (estadosPosibles config) "Muerto"
   foldM (\tablero coord -> do
     prob <- randomRIO (1 :: Int, 100)
-    let estadoAsignado = decidirEstado prob (densidades config) (head (estadosPosibles config))
+    let estadoAsignado = decidirEstado prob densidades estadoPorDefecto
     return (Map.insert coord estadoAsignado tablero)
     ) Map.empty todasLasCoords
   where
@@ -25,6 +31,23 @@ generarTableroAleatorio config = do
     decidirEstado prob ((est, porcentaje):resto) def
       | prob <= porcentaje = est
       | otherwise          = decidirEstado (prob - porcentaje) resto def
+
+generarTableroManual :: ConfigAutomata -> [(Estado, [Coordenada])] -> Tablero
+generarTableroManual config cargas =
+  let todasLasCoords = [ (x, y) | x <- [1 .. columnas config], y <- [1 .. filas config] ]
+      estadoDefecto  = safeHead (estadosPosibles config) "Muerto"
+      
+      mapaInicial = Map.fromList [ (coord, est) | (est, coords) <- cargas, coord <- coords ]
+      
+      tableroCompleto = Map.fromList 
+        [ (coord, Map.findWithDefault estadoDefecto coord mapaInicial)
+        | coord <- todasLasCoords
+        ]
+  in tableroCompleto
+
+safeHead :: [a] -> a -> a
+safeHead [] def = def
+safeHead (x:_) _ = x
 
 loopSimulacion :: ConfigAutomata -> Tablero -> IO ()
 loopSimulacion config tablero = do
@@ -45,6 +68,6 @@ main = do
     Right ast -> do
       putStrLn "¡DSL Parseado con éxito!"
       print ast
-      tableroInicial <- generarTableroAleatorio ast
+      tableroInicial <- inicializarTablero ast
       threadDelay 2000000
       loopSimulacion ast tableroInicial

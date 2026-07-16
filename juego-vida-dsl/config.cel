@@ -1,11 +1,13 @@
-tablero: 40 x 40
+tablero: 40 x 100
 vecindad: Moore
 estados: Muerto, Vivo
-inicial: Vivo 15
+
+inicial: Muerto 80, Vivo 20
 
 cuando Vivo:
+  si (vecinos Vivo == 2) or (vecinos Vivo == 3) -> Vivo
   sino -> Muerto
 
 cuando Muerto:
-  si (vecinos Vivo == 2) -> Vivo
+  si vecinos Vivo == 3 -> Vivo
   sino -> Muerto

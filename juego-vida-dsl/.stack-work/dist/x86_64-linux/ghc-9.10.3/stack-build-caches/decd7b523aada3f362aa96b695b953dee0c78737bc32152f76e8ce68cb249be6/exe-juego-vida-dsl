@@ -5,12 +5,12 @@
 /mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/juego-vida-dsl.cabal:
   hash: 433378cf5e9047eca4271034ab52f89a7338c9bf5b32b25ee7ccd1f26d089902
 /mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/src/AST.hs:
-  hash: f14ea8ce91ca67178783fa9f165bcb586e5fcb3deb438b8926e80c87546d8ab1
+  hash: d6ba6142384556c7c7d02c382649f7a5da61eaaba4760aefd5dab423cedf473b
 /mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/src/Evaluador.hs:
-  hash: 8af705dd91cfe435a22bd6cecda44d58a9a590f7ed5635c80980409cfece1192
+  hash: ce488dbd40563f1d156c5f1ddde33d54e680cf15ed64364178fdbbf7f64e4887
 /mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/src/Main.hs:
-  hash: 04b7ecc9fce339307e14dbe7af7458492e8a2c2ae72e1fac4e737fed6a18343f
+  hash: 5d87ba2c39efec45476becaa913893cd6eaa28ef85113f3aebab8ade2ad62e8b
 /mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/src/Parser.hs:
-  hash: 864eb200003345e910313ecb39feb6ca336125b0a64a29b74f25a70ff3a7cafe
+  hash: 17630e1d68621ae27f0d6cefee9f8610361bc31bbf720dbddcb9cdb52c49fbaf
 /mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/src/Tablero.hs:
-  hash: 80fc6f0e12e2fcdd8fd00ce2d68dc3679530edad2ec22df49d93ce767a0d0f29
+  hash: d51344bacdffef0003535cf070cd5fa3a5c86a9bf6b0f695afe32f0f9fc54eac

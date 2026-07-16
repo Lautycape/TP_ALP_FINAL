@@ -4,7 +4,6 @@ import AST
 import Data.Map (Map)
 import qualified Data.Map as Map
 
-type Coordenada = (Int, Int)
 type Tablero = Map Coordenada Estado
 
 -- Obtiene coordenadas vecinas relativas
@@ -25,11 +24,22 @@ contarVecinosEnEstado tablero tipoVec (x, y) estadoBuscado =
 -- Renderiza dinámicamente el mapa de celdas
 renderizar :: ConfigAutomata -> Tablero -> String
 renderizar config tablero = unlines
-  [ [ representar (Map.findWithDefault (head (estadosPosibles config)) (x, y) tablero)
+  [ [ representar (Map.findWithDefault (primerEstado (estadosPosibles config)) (x, y) tablero)
     | x <- [1 .. columnas config] ]
   | y <- [1 .. filas config] ]
   where
     -- El primer estado mapea a '.' (vacío), los demás usan su letra inicial (ej. 'V', 'F')
+    representar :: Estado -> Char
     representar est
-      | est == head (estadosPosibles config) = '.'
-      | otherwise = head est
+      | est == primerEstado (estadosPosibles config) = '.'
+      | otherwise = primerCaracter est
+
+    -- Reemplazo seguro para 'head' con listas de Estados (Strings)
+    primerEstado :: [Estado] -> Estado
+    primerEstado [] = "Muerto"
+    primerEstado (x:_) = x
+
+    -- Reemplazo seguro para 'head' al extraer el primer Char de un Estado
+    primerCaracter :: Estado -> Char
+    primerCaracter [] = '?'
+    primerCaracter (x:_) = x
