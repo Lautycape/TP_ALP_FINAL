@@ -1,7 +1,7 @@
 {-# LANGUAGE NoRebindableSyntax #-}
 {-# OPTIONS_GHC -fno-warn-missing-import-lists #-}
 {-# OPTIONS_GHC -w #-}
-module PackageInfo_juego_vida_dsl (
+module PackageInfo_tp (
     name,
     version,
     synopsis,
@@ -13,7 +13,7 @@ import Data.Version (Version(..))
 import Prelude
 
 name :: String
-name = "juego_vida_dsl"
+name = "tp"
 version :: Version
 version = Version [0,1,0,0] []
 

@@ -5,7 +5,7 @@
 #endif
 {-# OPTIONS_GHC -fno-warn-missing-import-lists #-}
 {-# OPTIONS_GHC -w #-}
-module Paths_juego_vida_dsl (
+module Paths_tp (
     version,
     getBinDir, getLibDir, getDynLibDir, getDataDir, getLibexecDir,
     getDataFileName, getSysconfDir
@@ -47,18 +47,18 @@ getBinDir, getLibDir, getDynLibDir, getDataDir, getLibexecDir, getSysconfDir :: 
 
 bindir, libdir, dynlibdir, datadir, libexecdir, sysconfdir :: FilePath
 bindir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/bin"
-libdir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3/juego-vida-dsl-0.1.0.0-K4fm2Vg8pKkLa19KVgNwG6-juego-vida-dsl"
+libdir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0-HXx2HUQ3v9uOpbh6AlGa3-tp"
 dynlibdir  = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3"
-datadir    = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/share/x86_64-linux-ghc-9.10.3-b4c3/juego-vida-dsl-0.1.0.0"
-libexecdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/libexec/x86_64-linux-ghc-9.10.3-b4c3/juego-vida-dsl-0.1.0.0"
+datadir    = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/share/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0"
+libexecdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/libexec/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0"
 sysconfdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/etc"
 
-getBinDir     = catchIO (getEnv "juego_vida_dsl_bindir")     (\_ -> return bindir)
-getLibDir     = catchIO (getEnv "juego_vida_dsl_libdir")     (\_ -> return libdir)
-getDynLibDir  = catchIO (getEnv "juego_vida_dsl_dynlibdir")  (\_ -> return dynlibdir)
-getDataDir    = catchIO (getEnv "juego_vida_dsl_datadir")    (\_ -> return datadir)
-getLibexecDir = catchIO (getEnv "juego_vida_dsl_libexecdir") (\_ -> return libexecdir)
-getSysconfDir = catchIO (getEnv "juego_vida_dsl_sysconfdir") (\_ -> return sysconfdir)
+getBinDir     = catchIO (getEnv "tp_bindir")     (\_ -> return bindir)
+getLibDir     = catchIO (getEnv "tp_libdir")     (\_ -> return libdir)
+getDynLibDir  = catchIO (getEnv "tp_dynlibdir")  (\_ -> return dynlibdir)
+getDataDir    = catchIO (getEnv "tp_datadir")    (\_ -> return datadir)
+getLibexecDir = catchIO (getEnv "tp_libexecdir") (\_ -> return libexecdir)
+getSysconfDir = catchIO (getEnv "tp_sysconfdir") (\_ -> return sysconfdir)
 
 
 
