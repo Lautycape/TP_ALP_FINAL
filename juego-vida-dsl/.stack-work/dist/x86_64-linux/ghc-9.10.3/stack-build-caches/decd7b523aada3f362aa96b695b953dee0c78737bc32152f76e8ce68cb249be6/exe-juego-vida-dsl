@@ -1,0 +1,16 @@
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/CHANGELOG.md:
+  hash: 3ddee136a5f60f4b1b7695be3854338e87c1e6770168452787ce91886235acd8
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/README.md:
+  hash: 5df83ea71d27eacaa29b1e4f93ed82959e56caa273eaad4ad37258925693c615
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/juego-vida-dsl.cabal:
+  hash: 433378cf5e9047eca4271034ab52f89a7338c9bf5b32b25ee7ccd1f26d089902
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/src/AST.hs:
+  hash: 776e7c84bf2cca616137a3f926862c94decec9576a382d8661ce3593c9147317
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/src/Evaluador.hs:
+  hash: 01bd33576385c49e47cc80f4f6530fb2b6219b7cf5b9b4d4e5cfd441bb572667
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/src/Main.hs:
+  hash: b7b496b886f6295a248844a2b70c0717c7cd5b0fc4a28036b67483e0276195b7
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/src/Parser.hs:
+  hash: 120447a1fd3b5b4c1652e7207395caf3181339b06aee24b0b2d4586519fef6dd
+/mnt/c/Code/Personal/ALP/juego-vida-dsl/src/Tablero.hs:
+  hash: 3a7bd3d6f650ee20bf2393937543532c30e74a605372be730ac8f3e44af8dd2d
