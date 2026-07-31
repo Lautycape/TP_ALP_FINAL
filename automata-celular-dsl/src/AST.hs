@@ -22,7 +22,7 @@ data Comportamiento = Comportamiento Estado Condicion
 data TipoVecindad = Moore | VonNeumann
   deriving (Show, Eq)
 
--- Inicialización elegante: o densidades porcentuales, o coordenadas para ciertos estados
+-- Inicialización: densidades porcentuales o coordenadas para ciertos estados
 data Inicializacion 
   = InicialAleatorio [(Estado, Int)]
   | InicialManual [(Estado, [Coordenada])]

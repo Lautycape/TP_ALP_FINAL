@@ -2,7 +2,7 @@ tablero: 40 x 100
 vecindad: Moore
 estados: Muerto, Vivo
 
-inicial: Muerto 80, Vivo 20
+inicial: Vivo en (3,4) (3,5), Muerto en (1,1)
 
 cuando Vivo:
   si (vecinos Vivo == 2) or (vecinos Vivo == 3) -> Vivo

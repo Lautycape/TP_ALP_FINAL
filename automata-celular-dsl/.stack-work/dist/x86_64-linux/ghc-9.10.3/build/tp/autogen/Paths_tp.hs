@@ -46,12 +46,12 @@ getBinDir, getLibDir, getDynLibDir, getDataDir, getLibexecDir, getSysconfDir :: 
 
 
 bindir, libdir, dynlibdir, datadir, libexecdir, sysconfdir :: FilePath
-bindir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/bin"
-libdir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0-HXx2HUQ3v9uOpbh6AlGa3-tp"
-dynlibdir  = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3"
-datadir    = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/share/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0"
-libexecdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/libexec/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0"
-sysconfdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/juego-vida-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/etc"
+bindir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/automata-celular-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/bin"
+libdir     = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/automata-celular-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0-HXx2HUQ3v9uOpbh6AlGa3-tp"
+dynlibdir  = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/automata-celular-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/lib/x86_64-linux-ghc-9.10.3-b4c3"
+datadir    = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/automata-celular-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/share/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0"
+libexecdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/automata-celular-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/libexec/x86_64-linux-ghc-9.10.3-b4c3/tp-0.1.0.0"
+sysconfdir = "/mnt/c/Users/Lautaro/Documents/GitHub/TP_ALP_FINAL/automata-celular-dsl/.stack-work/install/x86_64-linux/decd7b523aada3f362aa96b695b953dee0c78737bc32152f76e8ce68cb249be6/9.10.3/etc"
 
 getBinDir     = catchIO (getEnv "tp_bindir")     (\_ -> return bindir)
 getLibDir     = catchIO (getEnv "tp_libdir")     (\_ -> return libdir)
