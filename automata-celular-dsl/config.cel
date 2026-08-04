@@ -1,8 +1,7 @@
-tablero: 40 x 100
+tablero: 40 x 40
 vecindad: Moore
 estados: Muerto, Vivo
-
-inicial: Vivo en (3,4) (3,5), Muerto en (1,1)
+inicial: Muerto 80, Vivo 20       #ojo a las mayusculas y minusculas porque hace la distincion.
 
 cuando Vivo:
   si (vecinos Vivo == 2) or (vecinos Vivo == 3) -> Vivo
